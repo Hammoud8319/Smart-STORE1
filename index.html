@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر WEGED | خدمات رقمية متكاملة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0088cc;
+            --primary-dark: #0077b3;
+            --secondary: #25d366;
+            --accent: #f59e0b;
+            --dark: #1a1a2e;
+            --darker: #0f0f1a;
+            --card-bg: #1e1e3f;
+            --text: #e0e0e0;
+            --text-light: #a0a0c0;
+            --border: rgba(255,255,255,0.08);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--darker);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(0,136,204,0.3); }
+            50% { box-shadow: 0 0 40px rgba(0,136,204,0.6); }
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Particles */
+        .particles {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            width: 4px; height: 4px;
+            background: rgba(0,136,204,0.3);
+            border-radius: 50%;
+            animation: float-particle 15s infinite;
+        }
+        @keyframes float-particle {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            padding: 15px 30px;
+            background: rgba(15,15,26,0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar .logo {
+            font-size: 1.6rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #0088cc, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .navbar .logo i { font-size: 1.8rem; }
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+            position: relative;
+        }
+        .nav-links a:hover { color: var(--primary); }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px; right: 0;
+            width: 0; height: 2px;
+            background: var(--primary);
+            transition: 0.3s;
+        }
+        .nav-links a:hover::after { width: 100%; }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 20px 60px;
+            position: relative;
+            background: radial-gradient(ellipse at center, #1a1a3e 0%, #0f0f1a 70%);
+        }
+        .hero-content { position: relative; z-index: 2; max-width: 800px; }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0,136,204,0.15);
+            border: 1px solid rgba(0,136,204,0.3);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+            animation: slideUp 0.6s ease;
+        }
+        .hero-badge i { animation: pulse-glow 2s infinite; border-radius: 50%; }
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            animation: slideUp 0.7s ease 0.1s both;
+        }
+        .hero h1 span {
+            background: linear-gradient(135deg, #0088cc, #00d4ff, #25d366);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 40px;
+            animation: slideUp 0.7s ease 0.2s both;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: slideUp 0.7s ease 0.3s both;
+        }
+        .btn {
+            padding: 14px 35px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #0088cc, #006699);
+            color: white;
+            box-shadow: 0 10px 30px rgba(0,136,204,0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,136,204,0.5);
+        }
+        .btn-secondary {
+            background: rgba(255,255,255,0.05);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-3px);
+        }
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: white;
+            box-shadow: 0 10px 30px rgba(37,211,102,0.3);
+        }
+        .btn-whatsapp:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(37,211,102,0.5);
+        }
+
+        /* Floating icons */
+        .float-icon {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.08;
+            animation: float 6s ease-in-out infinite;
+        }
+        .float-icon:nth-child(1) { top: 15%; left: 10%; animation-delay: 0s; }
+        .float-icon:nth-child(2) { top: 25%; right: 12%; animation-delay: 1s; }
+        .float-icon:nth-child(3) { bottom: 20%; left: 15%; animation-delay: 2s; }
+        .float-icon:nth-child(4) { bottom: 30%; right: 10%; animation-delay: 3s; }
+
+        /* Section */
+        .section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+        .section-header h2 span {
+            background: linear-gradient(135deg, #0088cc, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .section-header p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+        .service-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #0088cc, #00d4ff, #25d366);
+            opacity: 0;
+            transition: 0.4s;
+        }
+        .service-card:hover::before { opacity: 1; }
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0,136,204,0.3);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        }
+        .service-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+        .service-card:hover .service-img { transform: scale(1.05); }
+        .service-body {
+            padding: 25px;
+        }
+        .service-icon {
+            width: 55px; height: 55px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        .service-card h3 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+        .service-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+        .service-actions {
+            display: flex;
+            gap: 10px;
+        }
+        .service-actions .btn {
+            padding: 10px 20px;
+            font-size: 0.85rem;
+            flex: 1;
+            justify-content: center;
+        }
+
+        /* Features */
+        .features {
+            background: rgba(0,136,204,0.05);
+            border-radius: 30px;
+            padding: 60px 40px;
+            margin: 60px auto;
+            border: 1px solid var(--border);
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+        .feature-item {
+            padding: 20px;
+        }
+        .feature-icon {
+            width: 70px; height: 70px;
+            border-radius: 20px;
+            background: rgba(0,136,204,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 15px;
+            color: var(--primary);
+        }
+        .feature-item h4 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+        .feature-item p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Contact */
+        .contact-section {
+            background: linear-gradient(135deg, rgba(0,136,204,0.1), rgba(37,211,102,0.05));
+            border-radius: 30px;
+            padding: 60px;
+            text-align: center;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+        .contact-section::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(0,136,204,0.05) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+        .contact-content { position: relative; z-index: 2; }
+        .contact-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+        .contact-section p {
+            color: var(--text-light);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+        .contact-options {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .contact-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 30px;
+            min-width: 250px;
+            transition: 0.3s;
+            text-decoration: none;
+            color: var(--text);
+        }
+        .contact-card:hover {
+            background: rgba(255,255,255,0.06);
+            transform: translateY(-5px);
+            border-color: rgba(0,136,204,0.3);
+        }
+        .contact-card i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+        .contact-card.telegram i { color: #0088cc; }
+        .contact-card.whatsapp i { color: #25d366; }
+        .contact-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+        .contact-card span {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid var(--border);
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        .footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .navbar { padding: 12px 15px; }
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1rem; }
+            .section { padding: 50px 15px; }
+            .services-grid { grid-template-columns: 1fr; }
+            .contact-section { padding: 40px 20px; }
+            .features { padding: 40px 20px; }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <!-- Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo"><i class="fab fa-telegram"></i> Smart STORE</div>
+        <ul class="nav-links">
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#services">الخدمات</a></li>
+            <li><a href="#features">مميزاتنا</a></li>
+            <li><a href="#contact">تواصل معنا</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <i class="fab fa-telegram float-icon"></i>
+        <i class="fab fa-whatsapp float-icon"></i>
+        <i class="fas fa-gamepad float-icon"></i>
+        <i class="fas fa-star float-icon"></i>
+
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-bolt"></i>
+                خدمة سريعة وموثوقة 24/7
+            </div>
+            <h1>متجر <span>Smart</span><br>خدمات رقمية متكاملة</h1>
+            <p>نوفر لك جميع الخدمات الرقمية بأفضل الأسعار وأسرع وقت - شحن الألعاب، تفعيل التطبيقات، رشق المتابعين، وحجز الجوازات</p>
+            <div class="hero-buttons">
+                <a href="#services" class="btn btn-primary">
+                    <i class="fas fa-th-large"></i>
+                    تصفح الخدمات
+                </a>
+                <a href="https://t.me/WEGED0062" target="_blank" class="btn btn-secondary">
+                    <i class="fab fa-telegram"></i>
+                    قناتنا على التيليجرام
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section" id="services">
+        <div class="section-header reveal">
+            <h2>خدمات <span>متجرنا</span></h2>
+            <p>اختر الخدمة التي تحتاجها وتواصل معنا مباشرة عبر التيليجرام أو الواتساب</p>
+        </div>
+
+        <div class="services-grid">
+            <!-- Service 1: Telegram Stars -->
+            <div class="service-card reveal">
+                <img src="https://kimi-web-img.moonshot.cn/img/media.printables.com/9781ff81fbe5f0aa1584d1efbf477e641a364809.webp" alt="Telegram Stars" class="service-img">
+                <div class="service-body">
+                    <div class="service-icon" style="background: rgba(255,193,7,0.15); color: #ffc107;">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>شحن نجوم تيليجرام</h3>
+                    <p>اشحن نجوم التيليجرام بأفضل الأسعار واستمتع بمميزات حصرية في القنوات والبوتات</p>
+                    <div class="service-actions">
+                        <a href="https://t.me/WEGED0062" target="_blank" class="btn btn-primary">
+                            <i class="fab fa-telegram"></i> طلب عبر تيليجرام
+                        </a>
+                        <a href="https://wa.me/+963980971541" target="_blank" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> طلب عبر واتس
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service 2: PUBG & Free Fire -->
+            <div class="service-card reveal">
+                <img src="https://kimi-web-img.moonshot.cn/img/safalb.com/c82c4384d041a2e1cd9d0a32cff3bd9a4de5dfea.jpeg" alt="PUBG Mobile" class="service-img">
+                <div class="service-body">
+                    <div class="service-icon" style="background: rgba(255,152,0,0.15); color: #ff9800;">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>شحن ألعاب PUBG & Free Fire</h3>
+                    <p>شحن UC ببجي موبايل ودايموندز فري فاير بأسعار تنافسية وتوصيل فوري</p>
+                    <div class="service-actions">
+                        <a href="https://t.me/WEGED0062" target="_blank" class="btn btn-primary">
+                            <i class="fab fa-telegram"></i> طلب عبر تيليجرام
+                        </a>
+                        <a href="https://wa.me/+963980971541" target="_blank" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> طلب عبر واتس
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service 3: Free Fire -->
+            <div class="service-card reveal">
+                <img src="https://kimi-web-img.moonshot.cn/img/pic.bittopup.com/ee99a85f3b3648dcded40b6c424d1b4a16eb2cb7.jpg" alt="Free Fire" class="service-img">
+                <div class="service-body">
+                    <div class="service-icon" style="background: rgba(233,30,99,0.15); color: #e91e63;">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h3>شحن دايموندز فري فاير</h3>
+                    <p>احصل على الدايموندز بأسرع وقت ممكن واستمتع بشراء السكنات والأسلحة الحصرية</p>
+                    <div class="service-actions">
+                        <a href="https://t.me/WEGED0062" target="_blank" class="btn btn-primary">
+                            <i class="fab fa-telegram"></i> طلب عبر تيليجرام
+                        </a>
+                        <a href="https://wa.me/+963980971541" target="_blank" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> طلب عبر واتس
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service 4: Telegram Premium -->
+            <div class="service-card reveal">
+                <img src="https://kimi-web-img.moonshot.cn/img/onlypult.com/acce838ae1145aa60b1a64149ce95b9bd65cae2b.webp" alt="Telegram Premium" class="service-img">
+                <div class="service-body">
+                    <div class="service-icon" style="background: rgba(0,136,204,0.15); color: #0088cc;">
+                        <i class="fab fa-telegram"></i>
+                    </div>
+                    <h3>تفعيل مميز تيليجرام</h3>
+                    <p>فعل حسابك بمميزات تيليجرام بريميوم: تحميل 4GB، ملصقات متحركة، بدون إعلانات</p>
+                    <div class="service-actions">
+                        <a href="https://t.me/WEGED0062" target="_blank" class="btn btn-primary">
+                            <i class="fab fa-telegram"></i> طلب عبر تيليجرام
+                        </a>
+                        <a href="https://wa.me/+963980971541" target="_blank" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> طلب عبر واتس
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service 5: Paid Apps -->
+            <div class="service-card reveal">
+                <img src="https://kimi-web-img.moonshot.cn/img/cdn.prod.website-files.com/8129ce12e72f6b6c72d9c9066d051f94b34fc0da.jpg" alt="Paid Apps" class="service-img">
+                <div class="service-body">
+                    <div class="service-icon" style="background: rgba(76,175,80,0.15); color: #4caf50;">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <h3>شحن جميع التطبيقات المدفوعة</h3>
+                    <p>بطاقات جوجل بلاي، آيتونز، سبوتيفاي، نتفليكس، وأي تطبيق مدفوع آخر تحتاجه</p>
+                    <div class="service-actions">
+                        <a href="https://t.me/WEGED0062" target="_blank" class="btn btn-primary">
+                            <i class="fab fa-telegram"></i> طلب عبر تيليجرام
+                        </a>
+                        <a href="https://wa.me/+963980971541" target="_blank" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> طلب عبر واتس
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service 6: Social Media -->
+            <div class="service-card reveal">
+                <img src="https://kimi-web-img.moonshot.cn/img/digitalguider.com/23e891e0a4c10a85850e663fdcb8625c4109ceb7.png" alt="Social Media" class="service-img">
+                <div class="service-body">
+                    <div class="service-icon" style="background: rgba(156,39,176,0.15); color: #9c27b0;">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>رشق حسابات التواصل الاجتماعي</h3>
+                    <p>زيادة متابعين، لايكات، مشاهدات، وتفاعل حقيقي على انستغرام، تيك توك، يوتيوب</p>
+                    <div class="service-actions">
+                        <a href="https://t.me/WEGED0062" target="_blank" class="btn btn-primary">
+                            <i class="fab fa-telegram"></i> طلب عبر تيليجرام
+                        </a>
+                        <a href="https://wa.me/+963980971541" target="_blank" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> طلب عبر واتس
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service 7: Passport -->
+            <div class="service-card reveal">
+                <img src="https://kimi-web-img.moonshot.cn/img/www.us-passport-service-guide.com/4b635431eaa7726659debf4ddde84a8b9db904f3.png" alt="Passport" class="service-img">
+                <div class="service-body">
+                    <div class="service-icon" style="background: rgba(3,169,244,0.15); color: #03a9f4;">
+                        <i class="fas fa-passport"></i>
+                    </div>
+                    <h3>خدمة حجز جوازات سفر</h3>
+                    <p>نساعدك في حجز مواعيد جوازات السفر بكل سهولة ويسر مع متابعة كاملة للإجراءات</p>
+                    <div class="service-actions">
+                        <a href="https://t.me/WEGED0062" target="_blank" class="btn btn-primary">
+                            <i class="fab fa-telegram"></i> طلب عبر تيليجرام
+                        </a>
+                        <a href="https://wa.me/+963980971541" target="_blank" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> طلب عبر واتس
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service 8: WhatsApp & Telegram Numbers -->
+            <div class="service-card reveal">
+                <img src="https://kimi-web-img.moonshot.cn/img/www.numeroesim.com/18f710f685e37006c9eff6995755b4a96111ebf4.png" alt="WhatsApp Numbers" class="service-img">
+                <div class="service-body">
+                    <div class="service-icon" style="background: rgba(37,211,102,0.15); color: #25d366;">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h3>تفعيل أرقام واتس وتيليجرام</h3>
+                    <p>أرقام وهمية وحقيقية لتفعيل واتساب وتيليجرام بأرقام من مختلف الدول</p>
+                    <div class="service-actions">
+                        <a href="https://t.me/WEGED0062" target="_blank" class="btn btn-primary">
+                            <i class="fab fa-telegram"></i> طلب عبر تيليجرام
+                        </a>
+                        <a href="https://wa.me/+963980971541" target="_blank" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> طلب عبر واتس
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+        <div class="section-header reveal">
+            <h2>لماذا <span>تختارنا؟</span></h2>
+            <p>نحن نقدم خدمة متميزة تضمن لك أفضل تجربة</p>
+        </div>
+        <div class="features reveal">
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                    <h4>سرعة فائقة</h4>
+                    <p>تسليم الخدمات في أسرع وقت ممكن</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h4>أمان تام</h4>
+                    <p>حماية كاملة لبياناتك وخصوصيتك</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-tags"></i></div>
+                    <h4>أسعار تنافسية</h4>
+                    <p>أفضل الأسعار في السوق مع جودة عالية</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-headset"></i></div>
+                    <h4>دعم 24/7</h4>
+                    <p>فريق دعم متواجد على مدار الساعة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+        <div class="section-header reveal">
+            <h2>تواصل <span>معنا</span></h2>
+            <p>اخنر الطريقة التي تناسبك للتواصل - نحن هنا لمساعدتك</p>
+        </div>
+        <div class="contact-section reveal">
+            <div class="contact-content">
+                <h2>جاهز لطلب خدمتك؟</h2>
+                <p>تواصل معنا الآن عبر التيليجرام أو الواتساب واختر الخدمة التي تريدها</p>
+                <div class="contact-options">
+                    <a href="https://t.me/WEGED0062" target="_blank" class="contact-card telegram">
+                        <i class="fab fa-telegram"></i>
+                        <h4>قناتنا على التيليجرام</h4>
+                        <span>@WEGED0062</span>
+                    </a>
+                    <a href="https://wa.me/+963980971541" target="_blank" class="contact-card whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                        <h4>واتساب</h4>
+                        <span>+963 980 971 541</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 متجر WEGED - جميع الحقوق محفوظة</p>
+        <p style="margin-top: 8px;">
+            <a href="https://t.me/WEGED0062" target="_blank"><i class="fab fa-telegram"></i> @WEGED0062</a>
+            &nbsp;|&nbsp;
+            <a href="https://wa.me/+963980971541" target="_blank"><i class="fab fa-whatsapp"></i> +963 980 971 541</a>
+        </p>
+    </footer>
+
+    <script>
+        // Particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.animationDuration = (10 + Math.random() * 20) + 's';
+            p.style.animationDelay = Math.random() * 10 + 's';
+            p.style.width = (2 + Math.random() * 4) + 'px';
+            p.style.height = p.style.width;
+            particlesContainer.appendChild(p);
+        }
+
+        // Scroll reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
